@@ -1,0 +1,6 @@
+# Force HTTPS for this folder (Apache). Requires mod_rewrite (enabled by default in XAMPP).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
