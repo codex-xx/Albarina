@@ -163,9 +163,86 @@ if ($loginHtml === null) {
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Login - CASTILLO Portal</title>
+    <title>Login - ALBARINA Portal</title>
 
     <style>
+        /* Force blue theme overrides (takes precedence over DB CSS) */
+        :root {
+            --brand: #0d6efd;
+            --brand-deep: #084298;
+            --accent: #2563eb;
+            --glow: rgba(13,110,253,0.18);
+            --ui-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            --panel: rgba(255,255,255,0.96);
+            --line: rgba(11,27,43,0.06);
+        }
+
+        body.auth-page {
+            font-family: var(--ui-font);
+            background: linear-gradient(180deg, #f6faff 0%, #f0f6ff 48%, #fbfdff 100%);
+            color: #0b1b2b;
+        }
+
+        /* Header above DB-provided form to give a distinct look */
+        .auth-header {
+            max-width: 760px;
+            margin: 34px auto 10px;
+            text-align: center;
+        }
+
+        .auth-brand-mark {
+            width: 72px;
+            height: 72px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--brand);
+            color: #fff;
+            font-weight: 900;
+            font-size: 20px;
+            box-shadow: 0 10px 30px rgba(13,110,253,0.12);
+        }
+
+        .auth-title { margin: 10px 0 4px; font-size: 28px; font-weight: 900; }
+        .auth-sub { margin: 0 0 8px; color: #556778; font-size: 14px; }
+
+        .auth-card {
+            max-width: 780px;
+            margin: 12px auto 36px;
+            padding: 20px;
+            border-radius: 14px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            box-shadow: 0 18px 40px rgba(11,27,43,0.04);
+        }
+
+        /* Tame DB CSS inputs/controls to match new look */
+        .auth-card input[type="text"],
+        .auth-card input[type="password"],
+        .auth-card input[type="email"],
+        .auth-card textarea,
+        .auth-card select {
+            font-family: var(--ui-font);
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            outline: none;
+            box-shadow: none;
+        }
+
+        .auth-card .btn-primary,
+        .auth-card button[type="submit"] {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent), var(--brand));
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
         /* Login CSS fetched from the database */
         <?php echo $loginCss; ?>
     </style>
@@ -174,8 +251,20 @@ if ($loginHtml === null) {
 <body class="auth-page">
 
 <?php
-// Output the login HTML loaded from the database (captcha already injected)
-echo $loginHtml;
+// Output a small header and then the login HTML loaded from the database (captcha already injected)
+?>
+    <div class="auth-header">
+        <div class="auth-brand-mark">ALB</div>
+        <div>
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-sub">Secure access to your ALBARINA workspace — sign in to continue.</p>
+        </div>
+    </div>
+    <div class="auth-card">
+        <?php echo $loginHtml; ?>
+    </div>
+
+<?php
 ?>
 
 <!-- Hidden captcha data for JS validation -->

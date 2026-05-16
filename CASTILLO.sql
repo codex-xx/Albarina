@@ -1,8 +1,8 @@
 -- Create database
-CREATE DATABASE IF NOT EXISTS CASTILLO;
+CREATE DATABASE IF NOT EXISTS ALBARINA;
 
 -- Use the database
-USE CASTILLO;
+USE ALBARINA;
 
 -- Create table: site_settings
 -- This table stores key/value settings (including HTML and CSS) that your PHP pages can fetch.
@@ -490,7 +490,7 @@ INSERT INTO users (username_hash, password_hash, email)
 VALUES (
   '5c022ffb48a537cbf1e0b4e4148f00429a13984326d5b8d59ebd0e98d3e446fd',
   '$2y$10$/F5lkgSJefVGKreWfd0kVuLFoLYqQQg9X4qRL5ceBSNY3K9mzbxGy',
-  'castillo@example.com'
+  'albarina@example.com'
 )
 ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash);
 

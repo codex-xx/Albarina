@@ -168,9 +168,16 @@ if ($registerHtml === null) {
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Register - CASTILLO Portal</title>
+    <title>Register - ALBARINA Portal</title>
 
     <style>
+        /* Force blue theme overrides (takes precedence over DB CSS) */
+        :root {
+            --brand: #0d6efd;
+            --brand-deep: #084298;
+            --accent: #2563eb;
+            --glow: rgba(13,110,253,0.18);
+        }
         /* Register CSS fetched from the database */
         <?php echo $registerCss; ?>
     </style>

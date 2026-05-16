@@ -34,7 +34,7 @@ if ($indexHtml === null) {
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CASTILLO Portal</title>
+    <title>ALBARINA Portal</title>
 
     <style>
         :root {
@@ -42,10 +42,10 @@ if ($indexHtml === null) {
             --muted: #516173;
             --line: rgba(16, 32, 51, 0.1);
             --panel: rgba(255, 255, 255, 0.88);
-            --brand: #0f766e;
-            --brand-deep: #134e4a;
-            --accent: #d97706;
-            --glow: rgba(15, 118, 110, 0.18);
+            --brand: #0d6efd; /* primary blue */
+            --brand-deep: #084298; /* deep blue */
+            --accent: #2563eb; /* accent blue */
+            --glow: rgba(13, 110, 253, 0.18);
         }
 
         body {
@@ -53,9 +53,9 @@ if ($indexHtml === null) {
             font-family: Georgia, "Times New Roman", serif;
             color: var(--ink);
             background:
-                radial-gradient(circle at top left, rgba(217, 119, 6, 0.14), transparent 28%),
-                radial-gradient(circle at top right, rgba(15, 118, 110, 0.14), transparent 30%),
-                linear-gradient(180deg, #f7f4ea 0%, #eef7f5 48%, #f8fbfd 100%);
+                radial-gradient(circle at top left, rgba(13, 110, 253, 0.14), transparent 28%),
+                radial-gradient(circle at top right, rgba(8, 66, 146, 0.14), transparent 30%),
+                linear-gradient(180deg, #f7faff 0%, #eef6ff 48%, #f8fbff 100%);
         }
 
         .page-wrap {
@@ -78,7 +78,7 @@ if ($indexHtml === null) {
             height: 260px;
             right: -70px;
             top: -40px;
-            background: radial-gradient(circle at 30% 30%, rgba(15, 118, 110, 0.26), rgba(15, 118, 110, 0));
+            background: radial-gradient(circle at 30% 30%, rgba(13, 110, 253, 0.26), rgba(13, 110, 253, 0));
             opacity: 1;
         }
 
@@ -87,7 +87,7 @@ if ($indexHtml === null) {
             height: 220px;
             left: -80px;
             top: 260px;
-            background: radial-gradient(circle at 40% 40%, rgba(217, 119, 6, 0.2), rgba(217, 119, 6, 0));
+            background: radial-gradient(circle at 40% 40%, rgba(37, 99, 235, 0.18), rgba(37, 99, 235, 0));
             opacity: 1;
         }
 
@@ -96,7 +96,7 @@ if ($indexHtml === null) {
             z-index: 2;
             width: min(1120px, 100%);
             margin: 0 auto 26px;
-            background: linear-gradient(135deg, rgba(15, 118, 110, 0.96), rgba(19, 78, 74, 0.96));
+            background: linear-gradient(135deg, rgba(13,110,253,0.96), rgba(8,66,146,0.96));
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 24px;
             color: #fffdf8;
@@ -192,7 +192,7 @@ if ($indexHtml === null) {
             width: 320px;
             height: 320px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(15, 118, 110, 0.13), rgba(15, 118, 110, 0));
+            background: radial-gradient(circle, rgba(13,110,253,0.13), rgba(13,110,253,0));
         }
 
         .hero-layout {
@@ -214,7 +214,7 @@ if ($indexHtml === null) {
             gap: 10px;
             padding: 8px 14px;
             border-radius: 999px;
-            background: rgba(15, 118, 110, 0.08);
+            background: rgba(13,110,253,0.08);
             color: var(--brand-deep);
             font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
             font-size: 12px;
@@ -260,7 +260,7 @@ if ($indexHtml === null) {
         .action-primary {
             background: linear-gradient(135deg, var(--brand), var(--brand-deep));
             color: #fffdf8;
-            box-shadow: 0 12px 26px rgba(15, 118, 110, 0.2);
+            box-shadow: 0 12px 26px rgba(13,110,253,0.2);
         }
 
         .action-secondary {
@@ -278,9 +278,9 @@ if ($indexHtml === null) {
             min-height: 360px;
             overflow: hidden;
             border-radius: 28px;
-            border: 1px solid rgba(15, 118, 110, 0.14);
+            border: 1px solid rgba(13,110,253,0.14);
             background:
-                linear-gradient(160deg, rgba(15, 118, 110, 0.12), rgba(15, 118, 110, 0.02)),
+                linear-gradient(160deg, rgba(13,110,253,0.12), rgba(13,110,253,0.02)),
                 linear-gradient(180deg, rgba(255, 251, 245, 0.95), rgba(237, 247, 244, 0.98));
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
         }
@@ -295,7 +295,7 @@ if ($indexHtml === null) {
             display: grid;
             place-items: center;
             background: rgba(255, 248, 235, 0.96);
-            border: 1px solid rgba(15, 118, 110, 0.15);
+            border: 1px solid rgba(13,110,253,0.15);
             color: var(--brand-deep);
             font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
             font-size: 12px;
@@ -359,8 +359,8 @@ if ($indexHtml === null) {
             right: 40px;
             top: 96px;
             background:
-                linear-gradient(135deg, rgba(15, 118, 110, 0.95), rgba(19, 78, 74, 0.7));
-            box-shadow: 0 20px 34px rgba(15, 118, 110, 0.2);
+                linear-gradient(135deg, rgba(13,110,253,0.95), rgba(8,66,146,0.7));
+            box-shadow: 0 20px 34px rgba(13,110,253,0.2);
         }
 
         .panel-shape-b {
@@ -448,7 +448,7 @@ $loginHref = isset($_SESSION['user_id']) ? 'dashboard.php' : 'login.php';
         <div class="brand">
             <div class="brand-logo">CAS</div>
             <div class="brand-text">
-                <strong>CASTILLO</strong>
+                <strong>ALBARINA</strong>
                 <span>National Portal</span>
             </div>
         </div>
@@ -462,7 +462,7 @@ $loginHref = isset($_SESSION['user_id']) ? 'dashboard.php' : 'login.php';
         <div class="hero-layout">
             <section class="hero-copy">
                 <p class="hero-kicker">Official Digital Gateway</p>
-                <h1 class="hero-small">CASTILLO National Portal</h1>
+                <h1 class="hero-small">ALBARINA National Portal</h1>
                 <p class="hero-sub">Access secure services, manage your account, and continue to the citizen dashboard through a cleaner and more modern entry point.</p>
                 <div class="hero-actions">
                     <a class="action-primary" href="<?php echo htmlspecialchars($loginHref); ?>"><?php echo htmlspecialchars($loginLink); ?></a>
@@ -476,7 +476,7 @@ $loginHref = isset($_SESSION['user_id']) ? 'dashboard.php' : 'login.php';
                 <div class="panel-shape-b"></div>
                 <div class="panel-card">
                     <h2>Built for clarity and trust</h2>
-                    <p>The portal experience now highlights CASTILLO branding with a calmer layout, stronger contrast, and a more polished front page.</p>
+                    <p>The portal experience now highlights ALBARINA branding with a calmer layout, stronger contrast, and a more polished front page.</p>
                 </div>
             </aside>
         </div>

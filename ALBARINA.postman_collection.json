@@ -1,0 +1,394 @@
+{
+  "info": {
+    "_postman_id": "f4d94916-6d3d-47de-b5f8-0e2d544a6e01",
+    "name": "ALBARINA Local App",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost/ALBARINA"
+    },
+    {
+      "key": "login_identifier",
+      "value": "admin@example.com"
+    },
+    {
+      "key": "login_password",
+      "value": "123123"
+    },
+    {
+      "key": "register_username",
+      "value": "testuser1"
+    },
+    {
+      "key": "register_email",
+      "value": "testuser1@example.com"
+    },
+    {
+      "key": "register_password",
+      "value": "123123"
+    },
+    {
+      "key": "login_csrf_token",
+      "value": ""
+    },
+    {
+      "key": "login_captcha",
+      "value": ""
+    },
+    {
+      "key": "register_csrf_token",
+      "value": ""
+    },
+    {
+      "key": "register_captcha",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "API Login Init",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "if (data.csrf_token) pm.collectionVariables.set('login_csrf_token', data.csrf_token);",
+              "if (data.captcha) pm.collectionVariables.set('login_captcha', data.captcha);",
+              "pm.test('API login init succeeded', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(data.success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/login.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API Login JSON",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "pm.test('API login returns JSON', function () {",
+              "  pm.response.to.have.header('Content-Type');",
+              "});",
+              "pm.test('API login request completed', function () {",
+              "  pm.expect(pm.response.code).to.be.oneOf([200, 401, 403, 422, 500]);",
+              "});",
+              "if (data.captcha) {",
+              "  pm.collectionVariables.set('login_captcha', data.captcha);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"csrf_token\": \"{{login_csrf_token}}\",\n  \"login_identifier\": \"{{login_identifier}}\",\n  \"password\": \"{{login_password}}\",\n  \"captcha\": \"{{login_captcha}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/login.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API Login SQLi Demo Blocked",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "pm.test('Blocked demo returns JSON', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(data.status).to.eql('blocked');",
+              "  pm.expect(data.protection.query_executed).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"csrf_token\": \"{{login_csrf_token}}\",\n  \"login_identifier\": \"' OR '1'='1\",\n  \"password\": \"' OR '1'='1\",\n  \"captcha\": \"{{login_captcha}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/login.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Login Page - Get Token and Captcha",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.text();",
+              "const csrfMatch = body.match(/name=\"csrf_token\" value=\"([^\"]+)\"/i);",
+              "const captchaMatch = body.match(/id=\"captcha-data\"[^>]*data-captcha=\"([^\"]+)\"/i);",
+              "",
+              "if (csrfMatch) {",
+              "  pm.collectionVariables.set('login_csrf_token', csrfMatch[1]);",
+              "}",
+              "",
+              "if (captchaMatch) {",
+              "  pm.collectionVariables.set('login_captcha', captchaMatch[1]);",
+              "}",
+              "",
+              "pm.test('Login page loaded', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Login CSRF token extracted', function () {",
+              "  pm.expect(pm.collectionVariables.get('login_csrf_token')).to.not.eql('');",
+              "});",
+              "",
+              "pm.test('Login captcha extracted', function () {",
+              "  pm.expect(pm.collectionVariables.get('login_captcha')).to.not.eql('');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/login.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "login.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login should redirect or show dashboard', function () {",
+              "  pm.expect(pm.response.code).to.be.oneOf([200, 301, 302]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrf_token",
+              "value": "{{login_csrf_token}}",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "{{login_identifier}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{login_password}}",
+              "type": "text"
+            },
+            {
+              "key": "captcha",
+              "value": "{{login_captcha}}",
+              "type": "text"
+            },
+            {
+              "key": "login",
+              "value": "1",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/login.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "login.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Register Page - Get Token and Captcha",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.text();",
+              "const csrfMatch = body.match(/name=\"csrf_token\" value=\"([^\"]+)\"/i);",
+              "const captchaMatch = body.match(/id=\"captcha-data\"[^>]*data-captcha=\"([^\"]+)\"/i);",
+              "",
+              "if (csrfMatch) {",
+              "  pm.collectionVariables.set('register_csrf_token', csrfMatch[1]);",
+              "}",
+              "",
+              "if (captchaMatch) {",
+              "  pm.collectionVariables.set('register_captcha', captchaMatch[1]);",
+              "}",
+              "",
+              "pm.test('Register page loaded', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/register.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "register.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrf_token",
+              "value": "{{register_csrf_token}}",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "{{register_username}}",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "{{register_email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{register_password}}",
+              "type": "text"
+            },
+            {
+              "key": "confirm_password",
+              "value": "{{register_password}}",
+              "type": "text"
+            },
+            {
+              "key": "captcha",
+              "value": "{{register_captcha}}",
+              "type": "text"
+            },
+            {
+              "key": "register",
+              "value": "1",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/register.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "register.php"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/dashboard.php",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "dashboard.php"
+          ]
+        }
+      }
+    }
+  ]
+}

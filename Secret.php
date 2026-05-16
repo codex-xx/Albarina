@@ -99,7 +99,7 @@ function injectCsrfHiddenField(string $html, string $formId): string
 $host = "localhost";
 $user = "root";
 $password = "";
-$database = "CASTILLO";
+$database = "ALBARINA";
 
 $conn = mysqli_connect($host, $user, $password, $database);
 
